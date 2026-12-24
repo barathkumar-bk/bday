@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
+  <title>Karadi's Birthday Love Quest ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <div class="floating-hearts" aria-hidden="true">♥ ♡ ♥ ♡ ♥</div>
+
+    <!-- WELCOME -->
+    <section id="welcome-screen" class="screen active">
+      <div class="emoji">🐼</div>
+      <p class="eyebrow">A little surprise for someone special</p>
+      <h1>Hey, Karadi! ❤️</h1>
+      <p class="intro">
+        Ready for a tiny adventure filled with memories,
+        smiles and a little test from your favourite person?
+      </p>
+      <button class="primary-btn" onclick="startGame()">Start My Adventure 💗</button>
+      <p class="small-note">Made with lots of love, just for you.</p>
+    </section>
+
+    <!-- ORIGINAL QUIZ -->
+    <section id="quiz-screen" class="screen">
+      <div class="quiz-top">
+        <span id="question-counter">Question 1 of 7</span>
+        <span id="score-preview">❤️ 0 points</span>
+      </div>
+      <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+
+      <div class="question-card">
+        <div class="emoji small-emoji">💌</div>
+        <p class="eyebrow">A little memory challenge</p>
+        <h2 id="question-text"></h2>
+        <div id="answer-area"></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <button id="check-btn" class="primary-btn" onclick="checkAnswer()">Check My Answer 💕</button>
+        <button id="next-btn" class="primary-btn hidden" onclick="nextQuestion()">Next Question →</button>
+      </div>
+      <p class="small-note">Take your time, cutie! 🐼</p>
+    </section>
+
+    <!-- QUIZ RESULT -->
+    <section id="result-screen" class="screen">
+      <div class="emoji">🎂</div>
+      <p class="eyebrow">Your birthday challenge results</p>
+      <h1 id="result-title">You did it!</h1>
+      <div class="score-circle">
+        <span id="final-score">0/7</span>
+        <small>YOUR SCORE</small>
+      </div>
+      <p id="result-message" class="result-message"></p>
+      <div id="song-section" class="hidden">
+        <p class="song-message">A special song for you, birthday girl! 🎶❤️</p>
+        <audio id="song" src="assets/song.mp3" preload="auto"></audio>
+        <button class="secondary-btn" type="button" onclick="replaySong()">Replay Song 💗</button>
+      </div>
+      <button class="primary-btn" onclick="startMemoryGame()">Continue to the Treasure Hunt 🔐</button>
+      <p class="small-note">The real adventure starts now! ❤️</p>
+    </section>
+
+    <!-- MEMORY GAME -->
+    <section id="memory-screen" class="screen">
+      <p class="eyebrow">Level 1 · The Secret of My Heart</p>
+      <h1>Memory Match 💞</h1>
+      <p class="intro">Find all 16 matching pairs. Every card hides a little surprise!</p>
+      <div class="memory-stats">
+        <span>Moves: <strong id="move-count">0</strong>/40</span>
+        <span>Pairs: <strong id="pair-count">0</strong>/16</span>
+      </div>
+      <div id="memory-grid" class="memory-grid"></div>
+      <p id="memory-feedback" class="feedback" aria-live="polite">Find the matching memories, cutie! 🐼</p>
+      <button id="memory-restart" class="secondary-btn" onclick="startMemoryGame()">Restart Memory Game ↻</button>
+    </section>
+
+    <!-- MYSTERY CHALLENGES -->
+    <section id="quest-screen" class="screen">
+      <p class="eyebrow">Level 1 · Five mystery challenges</p>
+      <div class="quest-progress">
+        <span id="quest-counter">Quest 1 of 5</span>
+        <span>🔐</span>
+      </div>
+      <div class="progress-track"><div id="quest-progress-bar" class="progress-bar"></div></div>
+      <div class="question-card">
+        <div class="emoji small-emoji" id="quest-emoji">🧩</div>
+        <p class="eyebrow">A secret is waiting...</p>
+        <h2 id="quest-title"></h2>
+        <p id="quest-clue" class="quest-clue"></p>
+        <input id="quest-answer" class="text-answer" type="text" placeholder="Type your answer..." autocomplete="off">
+        <p id="quest-feedback" class="feedback" aria-live="polite"></p>
+        <button id="quest-check-btn" class="primary-btn" onclick="checkQuestAnswer()">Unlock 🔓</button>
+        <button id="quest-next-btn" class="primary-btn hidden" onclick="nextQuest()">Next Mystery →</button>
+      </div>
+      <p class="small-note">Think carefully, my little detective! 🕵️‍♀️</p>
+    </section>
+
+    <!-- LETTER ENVELOPE -->
+    <section id="letter-screen" class="screen">
+      <div class="emoji">💌</div>
+      <p class="eyebrow">You found the secret treasure</p>
+      <h1>One last little surprise...</h1>
+      <p class="intro">You unlocked something written especially for you.</p>
+      <div id="envelope" class="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-heart">❤️</div>
+      </div>
+      <button id="open-letter-btn" class="primary-btn" onclick="openLetter()">Unlock My Birthday Letter 💗</button>
+      <div id="letter-content" class="letter-content hidden">
+
+        <h2>DEAR KUTTY PONNU ❤️😘</h2>
+
+        <p>
+            <strong>Wish</strong> you many more happy returns of the day da pattu ma!
+               Happy birthday da pattu kutty ❤️❤️❤️😍
+        </p>
+        <p>
+            This letter is for you da Chella kutyyyy bubuuu 🐼💕💕
+        </p>
+        <p>
+            Na en manasula irukuradhulan solra thappa irundha manichiru.
+            <strong>I love youuuu so much 😘😘 da</strong>
+            I m special to have you in my life.
+        </p>
+        <p>
+            Ennaku theriyudhu na unna romba kasta paduthutiya ana na edhuvum
+            en manasu arinju pannala. Ennaku nee na romba pudikum rombaaaa 🌍🌍
+            idha vida adhigamave nu vechikovan.
+        </p>
+        <p>
+            Nee ennakaga panra chinna chinna visyamla na romba rasichirukaan.
+            Ennannu kekadha Ellamae dhan.
+        </p>
+        <p>
+            Ennaku ippa kuda unkitta express pannanum nu indha letter eludhuran
+            ana panna varala eppadi solradhunu vartha illa.
+        </p>
+        <p>
+            Ennaku oru sila time unkiita sonna nee enna nenaipiyo nu irukum
+            adha apidiya amaidhiya irundhuruvan nee judge pantina apidinu.
+            But idhukaga nee yum apidi irupanu solladha.
+        </p>
+        <p>
+            Idha padikum podhu bcox na change ayitan.
+            Inimel na unkitta ellama solluvan open panni.
+            Inimel means na indha letter uh unnaku eludhhura indha nall la irundhu.
+        </p>
+        <p>
+            Ennaku unna romba pudikum nee en kuda eppayum thona thona nu
+            pesitu jolly ya irukanum nu asa.
+            I miss those cute talks from you.
+            Adhulan romba na rasipan.
+        </p>
+        <p>
+            Even though na unna ennadha thitunalum ennaku adhulan pudikum.
+            And nee eppadi vena iru na una apidya ethupan.
+            Ennaku unna pudikama podium nu nee eppayum bayapuda vendam.
+            You're always special too meee bujuku bujuku…. 💕💕😍
+        </p>
+        <p>
+            Na unkuda vella varachala romba jolly ya vaaruvan en nu theriyadhu
+            but ennaku pudikum.
+            Nee solluvala en kuda vekka vandha nee neeya kolandha mari panuvanu.
+            Adha nee en kitta pathurukiya u therlka but na kuda thaniya varana
+            even me to fell like child na apidiya jolly ya varuvan.
+        </p>
+        <p>
+            I love you sooooo much da kuttyy ponnu umma muuuuu
+            💕😘😘😘🥰🤗.
+            Enna vitu eppayum poidatha….
+        </p>
+        <p>
+            Happy Birthday da karadiii ❤️😘🫂
+            Have a great year ahead.
+            Pathu batharama ooruku poitu vae.
+            Take care, nalla padichu enna nalla pathukoooo 🤗🐼😁😁.
+            Eppayum enna marandhuda na kandipa maraka matann.
+        </p>
+
+        <div class="letter-signature">
+            <p>lub youuuuu pondatiii 😘😍😁🌍</p>
+            <p>love youuuuu kutty ponnu…..🥰💕</p>
+            <p>loveee youuuuu karadi kutty….🫂🐼🤗😍</p>
+            <p>lubbbb youuuuu chlm kutty……😇👼🥰</p>
+            <p>love youuuuu bujju kutty…..🥰😘😘</p>
+            <p>love youuuuu Thangama…. 🫂🫂💕❤️</p>
+            <p>love youuuuu Vairama….. 💎🤗❤️😘</p>
+            <p>love youuuuu thoppa kutty ….😘😘😘</p>
+        </div>
+          
+      </div>
+                  <!-- First Gift Clue: Watch -->
+          <div id="gift-clue" class="gift-clue hidden">
+                <h3>🤫 One More Little Surprise! 🎁</h3>
+
+                  <p>
+                  Something that keeps moving, but never walks…
+                  Something that has hands, but never hugs…
+                  It reminds you that every second with you is precious. ⏳💕
+                  </p>
+
+                  <p>Can you guess your next surprise, karadiii? 🤭❤️</p>
+          </div>
+
+                <button class="primary-btn" onclick="startLoveRun()"> Rescue Your Panda Boy! 🐼❤️ My Love </button>
+    </section>
+    
+    <!-- LEVEL 2: OUR LOVE RUN -->
+<section id="love-run-screen" class="screen">
+  <p class="eyebrow">Level 2 · The Panda Rescue Mission</p>
+  <h1>Our Love Run 🐼❤️</h1>
+  <p class="intro">
+    Your boy panda is trapped! Collect 500 points and rescue him, kutty ponnu!
+  </p>
+
+  <div class="run-hud">
+    <span>❤️ <strong id="run-score">0</strong>/500</span>
+    <span>⏱️ <strong id="run-time">60</strong>s</span>
+    <span>Lives: <strong id="run-lives">❤️❤️❤️</strong></span>
+  </div>
+
+  <div class="run-progress">
+    <div id="run-progress-fill"></div>
+  </div>
+
+  <div class="game-frame">
+    <canvas id="love-run-canvas" width="900" height="420"
+      aria-label="Love Run panda rescue game"></canvas>
+  </div>
+
+  <p id="run-message" class="feedback" aria-live="polite">
+    Help your panda boy escape! Collect the hearts! 💗
+  </p>
+
+  <div id="run-start-panel">
+    <button class="primary-btn" onclick="beginLoveRun()">
+      Start Running! 🐼
+    </button>
+  </div>
+
+  <div id="run-controls" class="hidden">
+    <button class="primary-btn jump-btn" onclick="jumpPanda()">
+      JUMP! 🐼⬆️
+    </button>
+    <p class="small-note">You can also tap the game screen to jump.</p>
+  </div>
+
+  <div id="run-fail-panel" class="hidden">
+    <h2>Oh nooo, kutty ponnu! 🥺❤️</h2>
+    <p>
+      Don't worry, kutty ponnu! Try again and come faster!
+      Your boy is waiting for your help to come out of the monster! 🐼❤️
+    </p>
+    <button class="primary-btn" onclick="beginLoveRun()">Try Again 💕</button>
+  </div>
+
+  <div id="run-win-panel" class="hidden">
+    <h2>YAYYYYY! You rescued your boy! 🥹❤️</h2>
+    <p>
+      My kutty ponnu finally reached her boy!
+      You are my little superhero! 🐼😘 panda kutty!
+    </p>
+    <button class="primary-btn" onclick="showVideoLevel()">
+      Continue to My Birthday Video 🎬
+    </button>
+  </div>
+</section>
+
+    <!-- LEVEL 2 VIDEO -->
+    <section id="video-screen" class="screen">
+      <div class="emoji">🎬</div>
+      <p class="eyebrow">Level 3 unlocked</p>
+      <h1>A video made with love ❤️</h1>
+      <p class="intro">A few memories, a little happiness, and a birthday wish for you.</p>
+      <video id="birthday-video" class="surprise-video" controls playsinline>
+        <source src="assets/birthday-video.mp4" type="video/mp4">
+        Your browser does not support this video.
+      </video>
+    </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
